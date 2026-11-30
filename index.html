@@ -35,16 +35,16 @@
 </header>
 <main id="main" class="main">
 <h1>Lastmod for developers</h1>
-<p class="lede">Read what <a href="https://www.lastmod.ai">Lastmod</a> knows about your websites: opportunities, tasks, measured results, search performance and AI visibility. Use the read-only REST API, or connect an AI assistant to the MCP server.</p>
+<p class="lede">Read what <a href="https://www.lastmod.ai">Lastmod</a> knows about your websites: opportunities, tasks, measured results, search performance and AI visibility. Use the read-only REST API, or connect an AI assistant to the MCP server, which can also turn an opportunity into a task when you allow it.</p>
 <ul class="cards">
 <li><a class="card" href="/api/"><h2>API reference</h2><p>Every <code>/v1</code> endpoint, with parameters, responses and errors.</p></a></li>
-<li><a class="card" href="/mcp/"><h2>MCP server</h2><p>Twelve read-only tools for AI assistants such as Claude or ChatGPT.</p></a></li>
+<li><a class="card" href="/mcp/"><h2>MCP server</h2><p>Twelve read tools and seven tools that need write access, for AI assistants such as Claude or ChatGPT.</p></a></li>
 </ul>
 
 <h2>Get started with the API</h2>
 <p>The API is read-only and served from <code>https://api.lastmod.ai/v1</code>. Create an API key in the settings of your organisation and send it as a bearer token. A key reads one organisation, or one website of it.</p>
 <pre><code>curl https://api.lastmod.ai/v1/websites \
-  -H "Authorization: Bearer lm_…"</code></pre>
+  -H "Authorization: Bearer $LASTMOD_API_KEY"</code></pre>
 <p>Every response is a JSON envelope: <code>data</code> holds the content, <code>meta</code> holds what goes with it, such as <code>truncated</code>, <code>nextCursor</code> and <code>textLocale</code>. Lists are paged with a cursor. Timestamps are ISO 8601 in UTC and days are <code>YYYY-MM-DD</code>.</p>
 
 <h2>Versioning</h2>

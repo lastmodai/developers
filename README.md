@@ -9,7 +9,7 @@ Lastmod ([lastmod.ai](https://www.lastmod.ai)) is the proof layer for SEO and AI
 | | |
 | --- | --- |
 | [API reference](https://developers.lastmod.ai/api/) | Every `/v1` endpoint, with parameters, responses and errors |
-| [MCP server](https://developers.lastmod.ai/mcp/) | Read-only tools for AI assistants such as Claude or ChatGPT |
+| [MCP server](https://developers.lastmod.ai/mcp/) | Tools for AI assistants such as Claude or ChatGPT: read tools, and tools that change tasks when you allow it |
 | [OpenAPI description](https://developers.lastmod.ai/spec/v1.openapi.json) | The same description as JSON, for your own tooling or to generate a client |
 | [Connect an AI assistant](https://www.lastmod.ai/en/connect-ai-assistant) | Step-by-step guide for end users |
 

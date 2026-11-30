@@ -1316,7 +1316,7 @@
       "apiKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "An API key `lm_…` from your organisation settings, sent as `Authorization: Bearer lm_…`."
+        "description": "An API key (it starts with `lm_`) from your organisation settings, sent as `Authorization: Bearer <your key>`."
       }
     },
     "schemas": {
@@ -1934,8 +1934,8 @@
           },
           "outcome": {
             "type": "string",
-            "enum": ["positive", "declined", "stable", "confounded", "insufficient"],
-            "description": "The outcome in one word: `confounded` = a mixed picture, `insufficient` = too little to say, `stable` = no noticeable difference, `positive` or `declined` = the direction of `deltaPct`. A measurement alongside other changes, not a proven cause."
+            "enum": ["positive", "mixed", "declined", "stable", "confounded", "insufficient"],
+            "description": "The outcome in one word: `confounded` = a mixed picture, `insufficient` = too little to say, `stable` = no noticeable difference, `positive` or `declined` = the direction of `deltaPct`, `mixed` = clicks went up while impressions went down, both compared with a group of comparable pages (not the same as `confounded`, and not a win). A measurement alongside other changes, not a proven cause. An added value is not a breaking change: ignore values you do not know or treat them as neutral."
           },
           "comparison": {
             "anyOf": [
@@ -1947,6 +1947,17 @@
               }
             ],
             "description": "What `deltaPct` is measured against: `control` = a comparison group of pages without a task; `beforeAfter` = the period before; `null` = a result from before comparison groups existed (also the period before)."
+          },
+          "visibility": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/V1ResultVisibility"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "AI visibility of the task page before and after the change, per engine, next to the click measurement (never combined with it). `null` = no AI observations for this task. Context without a comparison group: it says nothing about cause."
           }
         },
         "required": [
@@ -2014,6 +2025,148 @@
           }
         ],
         "description": "The comparison group of a result. `stratum` names the kind of group. `pageDeltaPct` is the change of the page itself, `controlDeltaPct` that of the group."
+      },
+      "V1ResultVisibility": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "none",
+            "description": "Always `none`: this block has no comparison group."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": ["differs_by_channel", "same_direction", "no_comparison"],
+            "description": "`differs_by_channel` = clicks and AI visibility moved in opposite directions outside the noise; `same_direction` = both moved the same way; `no_comparison` = nothing to set side by side (a block below the minimum, within the noise, or the click measurement mixed with other changes)."
+          },
+          "confounded": {
+            "type": "boolean",
+            "description": "The click measurement was mixed with other changes, so no outcome is given."
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/V1ResultVisibilityEngine"
+            }
+          }
+        },
+        "required": ["control", "outcome", "confounded", "engines"],
+        "additionalProperties": false,
+        "description": "The AI-visibility block of a result: one entry per engine, never a combined score."
+      },
+      "V1ResultVisibilityEngine": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "engine": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "const": "not_comparable",
+                "description": "Capture channel or model changed between before and after (or is unknown): not comparable."
+              },
+              "observationsBefore": {
+                "type": "number"
+              },
+              "observationsAfter": {
+                "type": "number"
+              }
+            },
+            "required": ["engine", "status", "observationsBefore", "observationsAfter"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "engine": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "const": "insufficient_data",
+                "description": "Fewer observations than `minObservations` on a side: nothing is shown."
+              },
+              "observationsBefore": {
+                "type": "number"
+              },
+              "observationsAfter": {
+                "type": "number"
+              },
+              "minObservations": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "engine",
+              "status",
+              "observationsBefore",
+              "observationsAfter",
+              "minObservations"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "engine": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "const": "measured"
+              },
+              "direction": {
+                "type": "string",
+                "enum": ["up", "down", "within_noise"],
+                "description": "A direction exists only if the intervals before and after do not touch. Left out when the click measurement overlapped with other changes (`confounded`): the counts stay, a direction would read as caused by this task."
+              },
+              "before": {
+                "$ref": "#/components/schemas/V1ResultVisibilityShare"
+              },
+              "after": {
+                "$ref": "#/components/schemas/V1ResultVisibilityShare"
+              },
+              "answeredWithoutSourcesBefore": {
+                "type": "number",
+                "description": "Answers without sources are outside the shares and counted separately."
+              },
+              "answeredWithoutSourcesAfter": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "engine",
+              "status",
+              "before",
+              "after",
+              "answeredWithoutSourcesBefore",
+              "answeredWithoutSourcesAfter"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "V1ResultVisibilityShare": {
+        "type": "object",
+        "properties": {
+          "hits": {
+            "type": "number"
+          },
+          "observations": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          }
+        },
+        "required": ["hits", "observations", "low", "high"],
+        "additionalProperties": false,
+        "description": "How often the task page was cited: `hits` of `observations`, with an interval (fractions 0..1)."
       },
       "V1UpcomingResult": {
         "type": "object",
@@ -3039,7 +3192,7 @@
             },
             "required": ["promptCount", "perEngine"],
             "additionalProperties": false,
-            "description": "Questions with the brand or the domain, as a count only."
+            "description": "Questions with the brand or the domain, as a count only.\n\n`perEngine[].mentioned` is deprecated. For a question that names the brand, an answer that repeats the name is an echo of the question, not visibility (an answer about the sitemap tag `<lastmod>` counts as a mention of the brand Lastmod). Read `cited` instead: the website's own host appears among the sources. The field stays only because this contract is frozen; the MCP tool `get_ai_visibility` does not return it."
           },
           "googleAiOverview": {
             "type": "object",
@@ -3224,12 +3377,41 @@
             "type": ["string", "null"],
             "description": "The topic of the question; `null` while not yet classified."
           },
+          "measurement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/V1VisibilityPromptMeasurement"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether a tracked question is measured now: `NOT_MEASURED` when the plan allows fewer questions than are tracked (the oldest are measured, the newest are not). `null` for a suggested question. Not measured is never zero: such a question has no result, not a result of nothing."
+          },
           "createdAt": {
             "type": "string"
+          },
+          "lastObservedAt": {
+            "type": ["string", "null"],
+            "description": "When an AI engine last answered this question (any engine; failed fetches do not count). `null` = no answer collected yet, so not measured yet, even when `measurement` is `MEASURED`: that only says the question is within the plan limit. The question can be new, every fetch can have failed, or measurement can be stopped (see the `stops` of the visibility summary). Always `null` for a suggested question. Added later to `/v1`: treat a missing field like `null`."
           }
         },
-        "required": ["id", "text", "status", "source", "containsBrand", "theme", "createdAt"],
+        "required": [
+          "id",
+          "text",
+          "status",
+          "source",
+          "containsBrand",
+          "theme",
+          "measurement",
+          "createdAt"
+        ],
         "additionalProperties": false
+      },
+      "V1VisibilityPromptMeasurement": {
+        "type": "string",
+        "enum": ["MEASURED", "NOT_MEASURED"],
+        "description": "Whether a tracked question is measured now (see `V1VisibilityPrompt.measurement`)."
       },
       "V1VisibilityPrompts": {
         "type": "object",
@@ -3242,7 +3424,12 @@
             "description": "The number of tracked questions the plan allows."
           },
           "activeCount": {
-            "type": "number"
+            "type": "number",
+            "description": "The number of tracked questions; can be higher than `limit` after a plan change."
+          },
+          "unmeasuredCount": {
+            "type": "number",
+            "description": "Tracked questions that are not measured because `activeCount` is above `limit`; otherwise 0."
           },
           "prompts": {
             "type": "array",
@@ -3251,7 +3438,7 @@
             }
           }
         },
-        "required": ["brandName", "limit", "activeCount", "prompts"],
+        "required": ["brandName", "limit", "activeCount", "unmeasuredCount", "prompts"],
         "additionalProperties": false,
         "description": "The tracked and suggested questions. Read-only: you manage questions in the customer app."
       },
