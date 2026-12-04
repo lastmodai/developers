@@ -2,7 +2,7 @@
 
 Documentation of the **Lastmod API** and the **Lastmod MCP server**, published at **<https://developers.lastmod.ai>**.
 
-Lastmod ([lastmod.ai](https://www.lastmod.ai)) is the proof layer for SEO and AI visibility: it finds what your website should change, looks for the change on the live page, and measures what changed afterwards.
+Lastmod ([lastmod.ai](https://www.lastmod.ai)) is the proof layer for websites: it finds what a site should change to be found in search engines and AI assistants, looks for the change on the live page, and measures what changed afterwards.
 
 ## Start here
 

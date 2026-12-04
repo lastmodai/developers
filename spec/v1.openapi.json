@@ -1957,7 +1957,7 @@
                 "type": "null"
               }
             ],
-            "description": "AI visibility of the task page before and after the change, per engine, next to the click measurement (never combined with it). `null` = no AI observations for this task. Context without a comparison group: it says nothing about cause."
+            "description": "AI visibility of the task page before and after the change, per engine, next to the click measurement (never combined with it). `null` = no AI observations for this task. Context without a comparison group: it says nothing about cause. Per engine only questions with answers in both periods are counted, so a question added or stopped in between does not move the shares."
           }
         },
         "required": [
@@ -2058,6 +2058,7 @@
         "anyOf": [
           {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "engine": {
                 "type": "string"
@@ -2072,13 +2073,27 @@
               },
               "observationsAfter": {
                 "type": "number"
+              },
+              "methodVersion": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "enum": ["answers", "questions"]
               }
             },
-            "required": ["engine", "status", "observationsBefore", "observationsAfter"],
-            "additionalProperties": false
+            "required": [
+              "engine",
+              "methodVersion",
+              "observationsAfter",
+              "observationsBefore",
+              "status",
+              "unit"
+            ]
           },
           {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "engine": {
                 "type": "string"
@@ -2086,7 +2101,7 @@
               "status": {
                 "type": "string",
                 "const": "insufficient_data",
-                "description": "Fewer observations than `minObservations` on a side: nothing is shown."
+                "description": "Fewer observations than `minObservations` on a side: nothing is shown. Zero on both sides = no question had answers in both periods; that is not a measured zero."
               },
               "observationsBefore": {
                 "type": "number"
@@ -2096,19 +2111,28 @@
               },
               "minObservations": {
                 "type": "number"
+              },
+              "methodVersion": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "enum": ["answers", "questions"]
               }
             },
             "required": [
               "engine",
-              "status",
-              "observationsBefore",
+              "methodVersion",
+              "minObservations",
               "observationsAfter",
-              "minObservations"
-            ],
-            "additionalProperties": false
+              "observationsBefore",
+              "status",
+              "unit"
+            ]
           },
           {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "engine": {
                 "type": "string"
@@ -2134,17 +2158,25 @@
               },
               "answeredWithoutSourcesAfter": {
                 "type": "number"
+              },
+              "methodVersion": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "enum": ["answers", "questions"]
               }
             },
             "required": [
-              "engine",
-              "status",
-              "before",
               "after",
+              "answeredWithoutSourcesAfter",
               "answeredWithoutSourcesBefore",
-              "answeredWithoutSourcesAfter"
-            ],
-            "additionalProperties": false
+              "before",
+              "engine",
+              "methodVersion",
+              "status",
+              "unit"
+            ]
           }
         ]
       },
@@ -2167,6 +2199,21 @@
         "required": ["hits", "observations", "low", "high"],
         "additionalProperties": false,
         "description": "How often the task page was cited: `hits` of `observations`, with an interval (fractions 0..1)."
+      },
+      "V1ResultVisibilityMethod": {
+        "type": "object",
+        "properties": {
+          "methodVersion": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "enum": ["answers", "questions"]
+          }
+        },
+        "required": ["methodVersion", "unit"],
+        "additionalProperties": false,
+        "description": "The counting method of one engine entry. `unit` is the unit of `observationsBefore`, `observationsAfter`, `minObservations` and of `hits` and `observations` in the shares: methods 2 and 3 count `answers`; from method 4 on they count distinct `questions` (one observation per question, cited in more than half of its answers, and only questions with at least three answers with sources in a period). A result keeps the method it was counted with; counts of different methods are not comparable."
       },
       "V1UpcomingResult": {
         "type": "object",

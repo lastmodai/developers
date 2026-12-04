@@ -1,6 +1,6 @@
 # Lastmod for developers
 
-> Lastmod (lastmod.ai) is the proof layer for SEO and AI visibility: it finds what your website should change, looks for the change on the live page, and measures what changed afterwards. This site documents the read-only Lastmod API and the Lastmod MCP server.
+> Lastmod (lastmod.ai) is the proof layer for websites: it finds what a site should change to be found in search engines and AI assistants, looks for the change on the live page, and measures what changed afterwards. This site documents the read-only Lastmod API and the Lastmod MCP server.
 
 ## Documentation
 
