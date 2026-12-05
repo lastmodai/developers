@@ -46,7 +46,7 @@
 <p>The assistant acts on behalf of the person who made the connection, with that person's role: what that person may not do in Lastmod, the assistant may not do either, and the same plan limits apply. Each change is recorded in the history of the task or opportunity as made through the connection. Marking a task done starts the measurement of the change, so you pass what changed (<code>change_type</code> and <code>after</code>). The result is a measurement next to other changes, not proof of cause.</p>
 
 <h2>Tools</h2>
-<p>20 tools: 12 read-only and 8 that change data or request a fetch and appear only with write access. Start with <code>list_websites</code>: the other tools need the <code>website_id</code> it returns. Server version 1.5.2.</p>
+<p>22 tools: 14 read-only and 8 that change data or request a fetch and appear only with write access. Start with <code>list_websites</code>: the other tools need the <code>website_id</code> it returns. Server version 1.6.0.</p>
 <details class="tool" id="list_websites">
 <summary><code>list_websites</code><span class="tool__title">List websites</span></summary>
 <div class="tool__body">
@@ -203,6 +203,30 @@
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
 <tr><td><code>days</code></td><td>integer: 7, 28, 90</td><td>no</td><td>Period in days: 7, 28 or 90. Default: 28.</td></tr>
 <tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+</tbody></table></div>
+</div>
+</details>
+<details class="tool" id="get_page_evidence">
+<summary><code>get_page_evidence</code><span class="tool__title">Get page evidence</span></summary>
+<div class="tool__body">
+<p>Returns what Lastmod observed on one page of a website: the latest crawl state (status code, redirect chain, title, description, h1, canonical, noindex, date of the last crawl), the history of changes to those fields (before and after, with the crawl date; newest first, at most 25), the latest Google inspection (null means not inspected, which is not &#39;not indexed&#39;), the open site audit findings on the page, and the open opportunities and running tasks or measurements on it. These are observations of the page, not an effect and not proof of cause; the measured effect of a change is in list_results. A url that does not belong to the website, or was never crawled, gives found: false; a page outside the latest audited crawl has no audit findings. Pass the full page url as it appears in the other tools.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Argument</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
+<tr><td><code>url</code></td><td>string</td><td>yes</td><td>The full url of the page, with or without a trailing slash.</td></tr>
+</tbody></table></div>
+</div>
+</details>
+<details class="tool" id="list_site_audit_findings">
+<summary><code>list_site_audit_findings</code><span class="tool__title">List site audit findings</span></summary>
+<div class="tool__body">
+<p>Lists, per check of the latest audited crawl of a website, how many pages (or site-wide points) have a finding (&#39;affected&#39;) out of how many could be judged (&#39;measured&#39;), how many are new and how many were resolved since the previous audited crawl, with one example url per check. The same reading as the Audit screen and its CSV export. Pass check_key to read one check. A site without an audited crawl returns measured: false (not measured yet, which is not zero findings); new and resolved are null while there is no previous audited crawl. These are observations of the pages, not an effect and not proof of cause; the measured effect of a change is in list_results.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Argument</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
+<tr><td><code>check_key</code></td><td>string</td><td>no</td><td>Only this check, as it appears in the list. Default: all checks.</td></tr>
 </tbody></table></div>
 </div>
 </details>
