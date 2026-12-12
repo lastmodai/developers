@@ -46,7 +46,7 @@
 <p>The assistant acts on behalf of the person who made the connection, with that person's role: what that person may not do in Lastmod, the assistant may not do either, and the same plan limits apply. Each change is recorded in the history of the task or opportunity as made through the connection. Marking a task done starts the measurement of the change, so you pass what changed (<code>change_type</code> and <code>after</code>). The result is a measurement next to other changes, not proof of cause.</p>
 
 <h2>Tools</h2>
-<p>24 tools: 15 read-only and 9 that change data or request a fetch and appear only with write access. Start with <code>list_websites</code>: the other tools need the <code>website_id</code> it returns. Server version 1.6.2.</p>
+<p>24 tools: 15 read-only and 9 that change data or request a fetch and appear only with write access. Start with <code>list_websites</code>: the other tools need the <code>website_id</code> it returns. Server version 1.6.3.</p>
 <details class="tool" id="list_websites">
 <summary><code>list_websites</code><span class="tool__title">List websites</span></summary>
 <div class="tool__body">
@@ -57,11 +57,12 @@
 <details class="tool" id="list_opportunities">
 <summary><code>list_opportunities</code><span class="tool__title">List opportunities</span></summary>
 <div class="tool__body">
-<p>Lists the SEO opportunities Lastmod found on a website: what to improve, on which page, with priority, effort, a confidence score of the advice (higher is more certain; it is an estimate, not a measurement), the reason and the recommended action. Without `status` the list leaves out RESOLVED and VOIDED opportunities; pass status ALL to get every status in one list. A page holds 50 opportunities by default (at most 200 with `limit`): when `meta.truncated` is true, call again with `cursor` set to `meta.nextCursor` until it is null. The list has no evidence; call get_opportunity for that.</p>
+<p>Lists the SEO opportunities Lastmod found on a website: what to improve, on which page, with priority, effort, a confidence score of the advice (higher is more certain; it is an estimate, not a measurement), the reason and the recommended action. Without `status` the list leaves out RESOLVED and VOIDED opportunities; pass status ALL to get every status in one list. A page holds 50 opportunities by default (at most 200 with `limit`): when `meta.truncated` is true, call again with `cursor` set to `meta.nextCursor` until it is null. The list has no evidence; call get_opportunity for that. The list is not ordered by importance: to decide what to work on first, pass `focus: true`.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Argument</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
 <tbody>
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
+<tr><td><code>focus</code></td><td>boolean</td><td>no</td><td>Only the open opportunities to start with, most important first: at most 3, the same as &#39;This week&#39; in the app. The order is Lastmod&#39;s estimate, not a promise. One of them can stand for several similar ones, which stay in the list without this filter. Do not combine it with status, type, limit or cursor.</td></tr>
 <tr><td><code>status</code></td><td>string: OPEN, DISMISSED, CONVERTED, RESOLVED, VOIDED, ALL</td><td>no</td><td>Only opportunities with this status; ALL returns every status. Default: all except RESOLVED and VOIDED.</td></tr>
 <tr><td><code>type</code></td><td>string</td><td>no</td><td>Only opportunities of this type, as it appears in the list.</td></tr>
 <tr><td><code>limit</code></td><td>integer</td><td>no</td><td>Page size, at most 200. Default 50: keep it small and follow the cursor.</td></tr>

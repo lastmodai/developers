@@ -2789,7 +2789,7 @@
           },
           "requiredObservations": {
             "type": "number",
-            "description": "This many successful observations are needed before a figure appears."
+            "description": "At least this many successful observations are needed before a figure appears. They must also fall on a minimum number of different questions (see the method page), so the status can stay INSUFFICIENT_DATA after this number is reached."
           }
         },
         "required": [
@@ -2800,7 +2800,7 @@
           "requiredObservations"
         ],
         "additionalProperties": false,
-        "description": "Not enough observations yet: no figure, but the counts."
+        "description": "Not enough data yet: no figure, but the counts."
       },
       "V1VisibilityResultComputed": {
         "type": "object",
