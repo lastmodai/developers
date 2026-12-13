@@ -52,7 +52,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 <li><code>status</code> (query, string (OPEN, DISMISSED, CONVERTED, RESOLVED, VOIDED, ALL), optional): Only opportunities with this status. Without this parameter <code>RESOLVED</code> and <code>VOIDED</code> are omitted; <code>ALL</code> returns every status in one list.</li>
 <li><code>type</code> (query, string, optional): Only opportunities of this <code>type</code>, as it appears in the list. An unknown value is a 400.</li>
 <li><code>limit</code> (query, integer, optional): Number of opportunities per page, at most 200 (also the default). <code>meta.truncated</code> is <code>true</code> if there are more; then follow <code>meta.nextCursor</code>.</li>
@@ -67,7 +67,7 @@
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
 <li><code>opportunityId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 </ul>
 </section>
 <section id="get-v1-websites-websiteid-tasks">
@@ -77,7 +77,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 <li><code>status</code> (query, string (TODO, IN_PROGRESS, DONE, CANCELLED), optional): Only tasks with this status.</li>
 <li><code>limit</code> (query, integer, optional): Number of tasks per page, at most 200 (also the default). <code>meta.truncated</code> is <code>true</code> if there are more; then follow <code>meta.nextCursor</code>.</li>
 <li><code>cursor</code> (query, string, optional): <code>meta.nextCursor</code> of the previous page. Sorted by <code>id</code> descending (newest first).</li>
@@ -90,7 +90,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 <li><code>cursor</code> (query, string, optional): <code>meta.nextCursor</code> of the previous page.</li>
 <li><code>limit</code> (query, integer, optional): Number of results per page.</li>
 <li><code>band</code> (query, list of string (HIGH, MEDIUM, LOW, INCONCLUSIVE), optional): Only results with this reliability; repeat the parameter for more bands.</li>
@@ -106,7 +106,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 <li><code>periodStart</code> (query, string, required): Start of the period (inclusive), ISO 8601.</li>
 <li><code>periodEnd</code> (query, string, required): End of the period (exclusive), ISO 8601, after <code>periodStart</code> and within the maximum window.</li>
 </ul>
@@ -118,7 +118,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 <li><code>periodStart</code> (query, string, required): Start of the period (inclusive), ISO 8601. With a time zone.</li>
 <li><code>periodEnd</code> (query, string, required): End of the period (exclusive), ISO 8601, after <code>periodStart</code> and within the maximum window. With a time zone.</li>
 <li><code>granularity</code> (query, string (auto, day, week), required): <code>day</code>, <code>week</code>, or <code>auto</code> (the API chooses; the response says which).</li>
@@ -131,7 +131,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 </ul>
 </section>
 <section id="get-v1-websites-websiteid-visibility-rounds">
@@ -141,7 +141,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 </ul>
 </section>
 <section id="get-v1-websites-websiteid-visibility-prompts">
@@ -151,7 +151,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 </ul>
 </section>
 <section id="get-v1-websites-websiteid-visibility-themes">
@@ -161,7 +161,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 </ul>
 </section>
 <section id="get-v1-websites-websiteid-ai-referrals">
@@ -171,7 +171,7 @@
 <h4>Parameters</h4>
 <ul>
 <li><code>websiteId</code> (path, string, required)</li>
-<li><code>locale</code> (query, string (en, nl), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
+<li><code>locale</code> (query, string (en, nl, de, fr), optional): The language of the texts (<code>reason</code>, <code>recommendedAction</code>, task titles). Defaults to <code>en</code>.</li>
 <li><code>days</code> (query, integer (7, 28, 90), optional): The period in days: 7, 28 (default) or 90.</li>
 </ul>
 </section>

@@ -118,7 +118,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           },
@@ -261,7 +261,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           }
@@ -352,7 +352,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           },
@@ -477,7 +477,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           },
@@ -635,7 +635,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           },
@@ -746,7 +746,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           },
@@ -867,7 +867,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           }
@@ -958,7 +958,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           }
@@ -1049,7 +1049,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           }
@@ -1140,7 +1140,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           }
@@ -1231,7 +1231,7 @@
             "description": "The language of the texts (`reason`, `recommendedAction`, task titles). Defaults to `en`.",
             "schema": {
               "type": "string",
-              "enum": ["en", "nl"],
+              "enum": ["en", "nl", "de", "fr"],
               "default": "en"
             }
           },
@@ -1336,7 +1336,7 @@
       },
       "Locale": {
         "type": "string",
-        "enum": ["en", "nl"]
+        "enum": ["en", "nl", "de", "fr"]
       },
       "V1Website": {
         "type": "object",

@@ -46,7 +46,7 @@
 <p>The assistant acts on behalf of the person who made the connection, with that person's role: what that person may not do in Lastmod, the assistant may not do either, and the same plan limits apply. Each change is recorded in the history of the task or opportunity as made through the connection. Marking a task done starts the measurement of the change, so you pass what changed (<code>change_type</code> and <code>after</code>). The result is a measurement next to other changes, not proof of cause.</p>
 
 <h2>Tools</h2>
-<p>24 tools: 15 read-only and 9 that change data or request a fetch and appear only with write access. Start with <code>list_websites</code>: the other tools need the <code>website_id</code> it returns. Server version 1.6.3.</p>
+<p>24 tools: 15 read-only and 9 that change data or request a fetch and appear only with write access. Start with <code>list_websites</code>: the other tools need the <code>website_id</code> it returns. Server version 1.6.4.</p>
 <details class="tool" id="list_websites">
 <summary><code>list_websites</code><span class="tool__title">List websites</span></summary>
 <div class="tool__body">
@@ -67,7 +67,7 @@
 <tr><td><code>type</code></td><td>string</td><td>no</td><td>Only opportunities of this type, as it appears in the list.</td></tr>
 <tr><td><code>limit</code></td><td>integer</td><td>no</td><td>Page size, at most 200. Default 50: keep it small and follow the cursor.</td></tr>
 <tr><td><code>cursor</code></td><td>string</td><td>no</td><td>The `meta.nextCursor` of the previous page.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -80,7 +80,7 @@
 <tbody>
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
 <tr><td><code>opportunity_id</code></td><td>string</td><td>yes</td><td>The id of an opportunity, as returned by list_opportunities.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -95,7 +95,7 @@
 <tr><td><code>status</code></td><td>string: TODO, IN_PROGRESS, DONE, CANCELLED</td><td>no</td><td>Only tasks with this status.</td></tr>
 <tr><td><code>limit</code></td><td>integer</td><td>no</td><td>Page size, at most 200. Default 50: keep it small and follow the cursor.</td></tr>
 <tr><td><code>cursor</code></td><td>string</td><td>no</td><td>The `meta.nextCursor` of the previous page.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -112,7 +112,7 @@
 <tr><td><code>band</code></td><td>array</td><td>no</td><td>Only results in these confidence bands.</td></tr>
 <tr><td><code>from</code></td><td>string</td><td>no</td><td>Only results computed from this moment (ISO 8601).</td></tr>
 <tr><td><code>to</code></td><td>string</td><td>no</td><td>Only results computed up to this moment (ISO 8601).</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -126,7 +126,7 @@
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
 <tr><td><code>period_start</code></td><td>string</td><td>yes</td><td>Start of the period, ISO 8601 with a timezone offset, e.g. 2026-09-01T00:00:00.000Z.</td></tr>
 <tr><td><code>period_end</code></td><td>string</td><td>yes</td><td>End of the period (after the start), ISO 8601 with a timezone offset.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -141,7 +141,7 @@
 <tr><td><code>period_start</code></td><td>string</td><td>yes</td><td>Start of the period, ISO 8601 with a timezone offset, e.g. 2026-09-01T00:00:00.000Z.</td></tr>
 <tr><td><code>period_end</code></td><td>string</td><td>yes</td><td>End of the period (after the start), ISO 8601 with a timezone offset.</td></tr>
 <tr><td><code>granularity</code></td><td>string: day, week, auto</td><td>yes</td><td>Bucket size: day, week, or auto (chosen from the length of the period).</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -154,31 +154,31 @@
 <tbody>
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
 <tr><td><code>status</code></td><td>string: ACTIVE, SUGGESTED</td><td>no</td><td>Only questions with this status. Default: ACTIVE.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
 <details class="tool" id="get_ai_visibility">
 <summary><code>get_ai_visibility</code><span class="tool__title">Get AI visibility</span></summary>
 <div class="tool__body">
-<p>Returns how often AI engines mention a website and cite its pages over a recent window, per engine: counts of answers with an uncertainty interval and a reliability band. When there is too little data the result is INSUFFICIENT_DATA and carries no figure. An engine that could not be measured is listed under unavailableEngines; that is not a zero. The previous period is a loose observation, not a comparison. A measurement is not proof of cause.</p>
+<p>Returns how often AI engines mention a website and cite its pages over a recent window, per engine: counts of answers with an uncertainty interval and a reliability band. When there is too little data the result is INSUFFICIENT_DATA and carries no figure; a figure needs enough successful answers and also enough different questions, so it can stay that way after requiredObservations is reached. An engine that could not be measured is listed under unavailableEngines; that is not a zero. The previous period is a loose observation, not a comparison. A measurement is not proof of cause.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Argument</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
 <tbody>
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
 <details class="tool" id="list_ai_visibility_rounds">
 <summary><code>list_ai_visibility_rounds</code><span class="tool__title">List AI visibility rounds</span></summary>
 <div class="tool__body">
-<p>Lists the completed measurement rounds of a website&#39;s AI visibility: when each round ran and how many answers it counted per engine. Descriptive only; it does not rank rounds or say whether visibility went up or down.</p>
+<p>Lists the completed measurement rounds of a website&#39;s AI visibility: when each round ran and how many answers it counted per engine. A round needs enough successful answers and also enough different questions before it carries a figure. Descriptive only; it does not rank rounds or say whether visibility went up or down.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Argument</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
 <tbody>
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -190,7 +190,7 @@
 <thead><tr><th scope="col">Argument</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
 <tbody>
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -203,7 +203,7 @@
 <tbody>
 <tr><td><code>website_id</code></td><td>string</td><td>yes</td><td>The id of a website, as returned by list_websites.</td></tr>
 <tr><td><code>days</code></td><td>integer: 7, 28, 90</td><td>no</td><td>Period in days: 7, 28 or 90. Default: 28.</td></tr>
-<tr><td><code>locale</code></td><td>string: en, nl</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
+<tr><td><code>locale</code></td><td>string: en, nl, de, fr</td><td>no</td><td>Language of the generated texts (reasons, task titles). Default: the language of the organization.</td></tr>
 </tbody></table></div>
 </div>
 </details>
