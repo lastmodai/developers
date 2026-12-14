@@ -87,7 +87,7 @@
 <details class="tool" id="list_tasks">
 <summary><code>list_tasks</code><span class="tool__title">List tasks</span></summary>
 <div class="tool__body">
-<p>Lists the tasks of a website (created from opportunities): title, reason, expected impact, priority, status, the page, the measurement state and step progress, newest first. Optionally filter by status. A page holds 50 tasks by default (at most 200 with `limit`): when `meta.truncated` is true, call again with `cursor` set to `meta.nextCursor` until it is null.</p>
+<p>Lists the tasks of a website (created from opportunities): title, reason, expected impact, priority, status, the page, the measurement state, step progress and `workGroup` (where the task stands in the app; use it instead of deriving it from the status), newest first. Optionally filter by status. A page holds 50 tasks by default (at most 200 with `limit`): when `meta.truncated` is true, call again with `cursor` set to `meta.nextCursor` until it is null.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Argument</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
 <tbody>

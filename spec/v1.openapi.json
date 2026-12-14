@@ -1718,6 +1718,20 @@
         "required": ["locale", "nextCursor", "truncated"],
         "additionalProperties": false
       },
+      "V1TaskWorkGroup": {
+        "type": "string",
+        "enum": [
+          "action",
+          "measuring",
+          "checking",
+          "seen",
+          "notCheckable",
+          "result",
+          "noMeasurement",
+          "closed"
+        ],
+        "description": "Where a task stands, the grouping of the task list in the app: `action` = your turn, `measuring` = a click comparison you are waiting for is running, `checking` = the change is being checked, `seen` = the change was seen (the result of a fix), `notCheckable` = the change cannot be checked, `result` = there is an outcome to read, `noMeasurement` = done without a check or a figure, `closed` = cancelled or voided. An added value is not a breaking change: expect unknown values."
+      },
       "V1Task": {
         "type": "object",
         "properties": {
@@ -1836,6 +1850,21 @@
               }
             ],
             "description": "The proof family of the opportunity behind this task; `null` = unknown. Determines what `measurement` means."
+          },
+          "workGroup": {
+            "$ref": "#/components/schemas/V1TaskWorkGroup",
+            "description": "Where the task stands. Use this instead of deriving it from `status`, `measurement` and `proof`."
+          },
+          "closedWithoutFix": {
+            "type": ["string", "null"],
+            "enum": [
+              "PAGE_NOT_FOUND",
+              "PAGE_REDIRECTED",
+              "PAGE_NOINDEX",
+              "PAGE_CANONICALIZED",
+              null
+            ],
+            "description": "The finding closed without Lastmod seeing the intended fix: the page no longer exists, redirects, is noindex or points elsewhere with its canonical. `null` otherwise. Report what happened instead of saying the change was seen."
           }
         },
         "required": [
@@ -1855,7 +1884,9 @@
           "measurement",
           "voided",
           "stepProgress",
-          "proof"
+          "proof",
+          "workGroup",
+          "closedWithoutFix"
         ],
         "additionalProperties": false
       },
@@ -1958,6 +1989,17 @@
               }
             ],
             "description": "AI visibility of the task page before and after the change, per engine, next to the click measurement (never combined with it). `null` = no AI observations for this task. Context without a comparison group: it says nothing about cause. Per engine only questions with answers in both periods are counted, so a question added or stopped in between does not move the shares."
+          },
+          "closedWithoutFix": {
+            "type": ["string", "null"],
+            "enum": [
+              "PAGE_NOT_FOUND",
+              "PAGE_REDIRECTED",
+              "PAGE_NOINDEX",
+              "PAGE_CANONICALIZED",
+              null
+            ],
+            "description": "The same field as `V1Task.closedWithoutFix`, for the task behind this result."
           }
         },
         "required": [
@@ -1982,7 +2024,8 @@
           "confoundReasons",
           "serpLayoutChecked",
           "backlinksChecked",
-          "outcome"
+          "outcome",
+          "closedWithoutFix"
         ],
         "additionalProperties": false
       },
@@ -2339,6 +2382,14 @@
                 "type": "number"
               },
               "resultsTotal": {
+                "type": "number",
+                "description": "Results counted in the period. For a fix task (the proof is that the change is on the page) a measurement only counts when clicks moved outside normal fluctuation; a stable, confounded or too small one is not a result."
+              },
+              "clickResultsPositive": {
+                "type": "number",
+                "description": "Numerator and denominator for a share: only results of tasks that aim at clicks, never fix tasks."
+              },
+              "clickResultsTotal": {
                 "type": "number"
               },
               "resultsByConfidenceBand": {
@@ -2367,6 +2418,8 @@
             "required": [
               "resultsPositive",
               "resultsTotal",
+              "clickResultsPositive",
+              "clickResultsTotal",
               "resultsByConfidenceBand",
               "resultsConfounded"
             ],
