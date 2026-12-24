@@ -26,6 +26,7 @@
     telemetry: false,
     agent: { disabled: true },
     mcp: { disabled: true },
+    hideOpenInAiLinks: true,
     documentDownloadType: "none",
     metaData: { title: "Lastmod API reference — read-only /v1 REST API" },
   });

@@ -1966,7 +1966,7 @@
           "outcome": {
             "type": "string",
             "enum": ["positive", "mixed", "declined", "stable", "confounded", "insufficient"],
-            "description": "The outcome in one word: `confounded` = a mixed picture, `insufficient` = too little to say, `stable` = no noticeable difference, `positive` or `declined` = the direction of `deltaPct`, `mixed` = clicks went up while impressions went down, both compared with a group of comparable pages (not the same as `confounded`, and not a win). A measurement alongside other changes, not a proven cause. An added value is not a breaking change: ignore values you do not know or treat them as neutral."
+            "description": "The outcome in one word: `confounded` = a mixed picture, `insufficient` = too little to say, `stable` = within the noise (a small difference, or with low confidence a range that includes zero), `positive` or `declined` = the direction of `deltaPct`, `mixed` = clicks went up while impressions went down, both compared with a group of comparable pages (not the same as `confounded`, and not a win). A measurement alongside other changes, not a proven cause. An added value is not a breaking change: ignore values you do not know or treat them as neutral."
           },
           "comparison": {
             "anyOf": [
